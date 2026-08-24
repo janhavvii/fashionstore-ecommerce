@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - FashionStore</title>
+
+  <style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+    }
+
+    header {
+        background: #111;
+        color: white;
+        padding: 20px 40px;
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+        font-size: 40px;
+        margin: 10px 0;
+    }
+
+    .card p {
+        color: #666;
+        font-size: 18px;
+    }
+
+    .links {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .links a {
+        display: inline-block;
+        padding: 12px 20px;
+        margin: 5px;
+        background: #111;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .links a:hover {
+        background: #333;
+    }
+
+    @media (max-width: 700px) {
+        .dashboard {
+            grid-template-columns: 1fr;
+        }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>👨‍💼 FashionStore Admin Dashboard</h1>
+</header>
+
+<div class="container">
+
+  <div class="dashboard">
+
+    <div class="card">
+      <h2 th:text="${productCount}">0</h2>
+      <p>📦 Products</p>
+    </div>
+
+    <div class="card">
+      <h2 th:text="${orderCount}">0</h2>
+      <p>🛒 Orders</p>
+    </div>
+
+    <div class="card">
+      <h2 th:text="${userCount}">0</h2>
+      <p>👥 Users</p>
+    </div>
+
+  </div>
+
+  <div class="links">
+
+    <a href="/products">View Products</a>
+
+    <a href="/orders">View Orders</a>
+
+    <a href="/">Back to Website</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🛒 Shopping Cart</h1>
+
+<div th:if="${#lists.isEmpty(cartProducts)}">
+    <h3>Your cart is empty.</h3>
+</div>
+
+<div th:each="product : ${cartProducts}" class="cart-item">
+
+
+    <img th:src="@{'/images/' + ${product.image}}"
+         th:alt="${product.name}">
+
+    <div>
+        <h2 th:text="${product.name}">Product Name</h2>
+
+        <p>
+            ₹<span th:text="${product.price}">0</span>
+        </p>
+
+        <p th:text="${product.description}">
+            Product description
+        </p>
+
+        <div class="quantity">
+
+            <form th:action="@{'/cart/decrease/' + ${product.id}}" method="post">
+                <button type="submit">−</button>
+            </form>
+
+            <span th:text="${cartQuantities[product.id]}">1</span>
+
+            <form th:action="@{'/cart/increase/' + ${product.id}}" method="post">
+                <button type="submit">+</button>
+            </form>
+
+        </div>
+        <form th:action="@{'/cart/remove/' + ${product.id}}" method="post">
+            <button type="submit">🗑️ Remove</button>
+        </form>
+    </div>
+
+</div>
+<h2>
+    Total: ₹<span th:text="${cartTotal}">0</span>
+</h2>
+
+<a href="/products">← Continue Shopping</a>
+<br><br>
+
+<a href="/cart/checkout">
+    <button type="button">Proceed to Checkout →</button>
+</a><br><br>
+
+
+</body>
+</html>

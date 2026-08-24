@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionStore</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FashionStore</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart 🛒</a>
+        <a href="/orders">📦 My Orders</a>
+        <a href="/wishlist">❤️ Wishlist</a>
+
+        <span sec:authorize="hasRole('ADMIN')">
+        <a href="/admin">👑 Admin Panel</a>
+    </span>
+
+        <span sec:authorize="isAnonymous()">
+        <a href="/login">Login</a>
+    </span>
+
+        <span sec:authorize="isAuthenticated()">
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:none;
+                           border:none;
+                           color:inherit;
+                           cursor:pointer;
+                           font-size:inherit;
+                           margin-left:25px;">
+                Logout
+            </button>
+        </form>
+    </span>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Discover Your Style</h2>
+
+    <p>Trendy fashion at the best prices.</p>
+
+    <a href="/products" class="btn">Shop Now</a>
+</section>
+
+</body>
+</html>

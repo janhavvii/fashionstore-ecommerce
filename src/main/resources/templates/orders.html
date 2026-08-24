@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>My Orders</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .order {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📦 My Orders</h1>
+
+<div th:if="${#lists.isEmpty(orders)}">
+    <h3>No orders found.</h3>
+</div>
+
+<div th:each="order : ${orders}" class="order">
+
+    <h2>
+        Order #<span th:text="${order.id}">1</span>
+    </h2>
+
+    <p>
+        Customer:
+        <span th:text="${order.customerName}">Name</span>
+    </p>
+
+    <p>
+        Phone:
+        <span th:text="${order.phone}">Phone</span>
+    </p>
+
+    <p>
+        Address:
+        <span th:text="${order.address}">Address</span>
+    </p>
+
+    <p>
+        Total:
+        ₹<span th:text="${order.total}">0</span>
+    </p>
+
+    <p>
+        Date:
+        <span th:text="${order.orderDate}">Date</span>
+    </p>
+
+</div>
+
+<br>
+
+<a href="/products">← Continue Shopping</a>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Checkout</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .checkout {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        button {
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .total {
+            margin: 20px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout">
+
+    <h1>🛒 Checkout</h1>
+
+    <form action="/order/place" method="post">
+
+        <label>Customer Name</label>
+        <input type="text"
+               name="customerName"
+               required>
+
+        <label>Phone Number</label>
+        <input type="text"
+               name="phone"
+               required>
+
+        <label>Address</label>
+        <textarea name="address"
+                  required></textarea>
+
+        <div class="total">
+            Total: ₹<span th:text="${cartTotal}">0</span>
+        </div>
+        <input type="hidden" name="total" th:value="${cartTotal}">
+
+        <button type="submit">
+            📦 Place Order
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/cart">← Back to Cart</a>
+
+</div>
+
+</body>
+</html>

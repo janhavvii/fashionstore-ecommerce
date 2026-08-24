@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist - Fashion Store</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background: #f5f5f5;
+        }
+
+        nav {
+            background: #222;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .wishlist-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .wishlist-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .wishlist-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .remove-btn {
+            background: #d9534f;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/products">Products</a>
+    <a href="/cart">Cart 🛒</a>
+    <a href="/orders">📦 My Orders</a>
+    <a href="/wishlist">❤️ Wishlist</a>
+
+    <div sec:authorize="isAuthenticated()" style="display:inline;">
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit"
+                    style="background:none; border:none; color:white; cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<h1>❤️ My Wishlist</h1>
+
+<div class="wishlist-container">
+
+    <div th:if="${#lists.isEmpty(wishlistItems)}" class="empty">
+        <h2>Your wishlist is empty ❤️</h2>
+        <p>Add products you like to your wishlist.</p>
+        <a href="/products">Continue Shopping</a>
+    </div>
+
+    <div th:each="item : ${wishlistItems}" class="wishlist-item">
+
+        <img th:src="@{'/images/' + ${item.product.image}}"
+             th:alt="${item.product.name}">
+
+        <div class="product-info">
+            <h2 th:text="${item.product.name}">
+                Product Name
+            </h2>
+
+            <p th:text="${item.product.description}">
+                Product description
+            </p>
+
+            <h3>
+                ₹<span th:text="${item.product.price}">0</span>
+            </h3>
+        </div>
+
+        <form th:action="@{'/wishlist/remove/' + ${item.id}}"
+              method="post">
+
+            <button type="submit" class="remove-btn">
+                Remove
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

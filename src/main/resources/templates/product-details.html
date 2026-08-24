@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.name}">Product Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f8f8f8;
+        }
+
+        .details-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            display: flex;
+            gap: 50px;
+            border-radius: 10px;
+        }
+
+        .details-image {
+            width: 450px;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .details-info {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .details-info h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .category {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .add-cart {
+            margin-top: 30px;
+            padding: 14px 30px;
+            border: none;
+            background: #111;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 20px;
+            text-decoration: none;
+            color: #111;
+        }
+        .wishlist-btn {
+    margin-top: 15px;
+    padding: 14px 30px;
+    border: none;
+    background: #e91e63;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.wishlist-btn:hover {
+    background: #c2185b;
+}
+        .review-section {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+}
+
+.review-section h2 {
+    margin-bottom: 20px;
+}
+
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.review-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.review-btn {
+    padding: 12px 25px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.review {
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
+}
+
+.stars {
+    color: #f5a623;
+    font-size: 20px;
+}
+    </style>
+</head>
+
+<body>
+
+<a href="/products" class="back">← Back to Products</a>
+
+<div class="details-container">
+
+    <div class="details-image">
+        <img th:src="@{'/images/' + ${product.image}}"
+             th:alt="${product.name}">
+    </div>
+
+    <div class="details-info">
+
+        <h1 th:text="${product.name}">Product Name</h1>
+
+        <div class="category">
+            Category:
+            <span th:text="${product.category.name}">Category</span>
+        </div>
+
+        <div class="price">
+            ₹<span th:text="${product.price}">0</span>
+        </div>
+
+        <p class="description"
+           th:text="${product.description}">
+            Product description
+        </p>
+
+        <form th:action="@{'/cart/add/' + ${product.id}}" method="post">
+            <button type="submit" class="add-cart">
+                🛒 Add to Cart
+            </button>
+        </form>
+        <form th:action="@{'/wishlist/add/' + ${product.id}}" method="post">
+            <button type="submit" class="wishlist-btn">
+                ❤️ Add to Wishlist
+            </button>
+        </form>
+
+    </div>
+
+</div>
+<div class="review-section">
+
+    <h2>⭐ Customer Reviews</h2>
+
+    <div sec:authorize="isAuthenticated()">
+
+        <h3>Write a Review</h3>
+
+        <form th:action="@{'/reviews/add/' + ${product.id}}"
+              method="post"
+              class="review-form">
+
+            <label>Rating</label>
+
+            <select name="rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Very Good</option>
+                <option value="3">⭐⭐⭐ Good</option>
+                <option value="2">⭐⭐ Needs Improvement</option>
+                <option value="1">⭐ Poor</option>
+            </select>
+
+            <label>Review</label>
+
+            <textarea
+                    name="comment"
+                    placeholder="Write your review..."
+                    required></textarea>
+
+            <button type="submit" class="review-btn">
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+    <div sec:authorize="isAnonymous()">
+        <p>
+            <a href="/login">Login</a> to write a review.
+        </p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(reviews)}">
+        <p>No reviews yet. Be the first to review this product!</p>
+    </div>
+
+    <div th:each="review : ${reviews}" class="review">
+
+        <div class="stars">
+            <span th:each="i : ${#numbers.sequence(1, review.rating)}">
+                ⭐
+            </span>
+        </div>
+
+        <p th:text="${review.comment}">
+            Review comment
+        </p>
+
+        <small>
+            By <span th:text="${review.user.name}">User</span>
+            -
+            <span th:text="${review.reviewDate}">Date</span>
+        </small>
+
+    </div>
+
+</div>
+
+</body>
+</html>
